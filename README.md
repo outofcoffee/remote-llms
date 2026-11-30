@@ -3,18 +3,18 @@
 Spinloop configs for serving LLMs — locally on this machine, or on cloud GPUs —
 and a fleet definition that observes them together.
 
-Each directory holds one environment: a `Spinloop` file (what it serves) plus
-either a `preset.ini` (how it runs, in the engine's own flag vocabulary) or
-`PARAM` lines inline. The per-directory READMEs hold what each model is, how
-it fits in memory and what its sampling settings are. This file is the map —
-how to serve, point a coding agent at any of them, and drive the cloud.
+Each directory holds one environment: a `Spinloop` file — what it serves, plus
+the engine's flags as `PARAM` lines inline, in the engine's own flag vocabulary.
+The per-directory READMEs hold what each model is, how it fits in memory and
+what its sampling settings are. This file is the map — how to serve, point a
+coding agent at any of them, and drive the cloud.
 
 ## Prerequisites
 
 - `spinloop` on your `PATH` — `brew install spinloop-ai/tap/spinloop`
 - A coding-agent harness — `opencode` (default), `pi` or `lucinate`
 - For the cloud environments: AWS credentials that resolve for this account
-  (profile, SSO or env). Region is pinned to `us-east-1` by each dev Spinloop's
+  (profile, SSO or env). Region is pinned to `us-east-1` by each cloud Spinloop's
   `ENV` line. Bootstrap drives a CDK project, so it needs Node, `npm` or
   `pnpm` — spinloop auto-detects it.
 
@@ -63,8 +63,7 @@ docs.
 
 The cloud environments run Qwen3.8-27B — `dev-*` on llama.cpp and `vllm-1`
 on vLLM. Each is its own Elastic IP, API key and config, so they run side by
-side in one account. Model and tuning details live in the configs and the
-`dev-*` presets.
+side in one account. Model and tuning details live in the configs.
 
 ```sh
 # once per account:

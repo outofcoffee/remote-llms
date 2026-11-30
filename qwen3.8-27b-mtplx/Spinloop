@@ -2,5 +2,7 @@
 PROVIDER mtplx
 MODEL    mtplx-qwen38-27b-optimized-speed
 CONTEXT  65536
-PRESET   ./preset.ini
 BASEURL  http://127.0.0.1:8020/v1
+
+# 8-bit KV cache (options: off, q8, q4)
+PARAM paged-kv-quantization = q8
